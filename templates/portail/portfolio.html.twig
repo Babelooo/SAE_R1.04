@@ -1,22 +1,19 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Mon Portfolio{% endblock %}
-
+{% block title %}Portfolio de compétences{% endblock %}
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Mon Portfolio</h1>
-    <h1>Bienvenue sur mon portfolio ! ✅</h1>
-
-
-    Voici mes différentes compétence critique :  
-    <ul>
-    
-    </ul>
-</div>
+<h1>Portfolio de compétences</h1>
+<p>Chaque compétence s'appuie sur des preuves de mon portfolio de formation et sur une analyse réflexive.</p>
+{% for c in [
+  {n:'Connecter', a:70, p:'SAÉ 1.03, SAÉ 2.02, SAÉ 2.04, TP IPv6 (R102)', r:'J\'ai appris à configurer et analyser un réseau avec Packet Tracer et Wireshark. L\'adressage IPv6 m\'a posé des difficultés ; je progresse en refaisant les TP seul.'},
+  {n:'Programmer', a:50, p:'SAÉ 1.04 (site Symfony), projet 67Xplorator (Arduino)', r:'[À COMPLÉTER : ce que j\'ai appris, mes difficultés, comment je progresse.]'},
+  {n:'Administrer', a:45, p:'[À COMPLÉTER : TP ou SAÉ]', r:'[À COMPLÉTER]'}
+] %}
+<article class="card mb-4"><div class="card-body">
+  <h2 class="h4">{{ c.n }}</h2>
+  <p>Auto-évaluation : {{ c.a }} %</p>
+  <div class="progress mb-3"><div class="progress-bar" style="width: {{ c.a }}%"></div></div>
+  <p><strong>Preuves :</strong> {{ c.p }}</p>
+  <p><strong>Analyse réflexive :</strong> {{ c.r }}</p>
+</div></article>
+{% endfor %}
 {% endblock %}
-

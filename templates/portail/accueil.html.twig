@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block lang %}en{% endblock %}
+{% block title %}Accueil{% endblock %}
+{% block body %}
+<section class="hero">
+  <h1>GONON Julien</h1>
+  <p>Groupe TP: A2 · Etudiant en Premiere année de BUT RT </p>
+  <p>Passionné par les technologies réseau, la cybersécurité et les télécommunications, je souhaite partager avec vous mes réalisations et mes compétences acquises au cours de cette première année de BUT.</p>
+
+Ce portfolio a pour objectif de présenter mon parcours, mes projets et les compétences que j'ai développées durant mes études.
+</section>
+<section class="container-more mt-5">
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">Pour en savoir plus</h2>
+      <p>En dehors du réseau, découvre mes passion,mes loisirs,envies, etc...</p>
+      <a href="{{ path('loisirs') }}" class="btn btn-primary">en apprendre plus sur moi</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

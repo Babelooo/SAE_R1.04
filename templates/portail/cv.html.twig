@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+{% block title %}CV{% endblock %}
+
+{% block body %}
+<div class="cv">
+  <header class="cv-top">
+    <img src="/img/photo.jpg" alt="Photo de Julien Gonon" class="cv-photo">
+    <div>
+      <h1>Julien GONON</h1>
+      <p class="poste">Technicien réseaux et cybersécurité – recherche d'alternance</p>
+    </div>
+  </header>
+
+  <div class="cv-cols">
+    <aside>
+      <h2>Compétences</h2>
+      <ul class="cv-tags">
+        <li>Réseaux IPv4 / IPv6</li>
+        <li>Wireshark</li>
+        <li>Packet Tracer</li>
+        <li>Arduino / C++</li>
+        <li>Symfony / Twig</li>
+      </ul>
+      <h2>Centres d'intérêt</h2>
+      <p>Cybersécurité, robotique, jeux vidéo.</p>
+    </aside>
+
+    <div class="cv-main">
+      <h2>Profil</h2>
+      <p>Étudiant en 1re année de BUT Réseaux &amp; Télécommunications, passionné de cybersécurité et de robotique. Je recherche une alternance.</p>
+
+      <h2>Formations</h2>
+      <p><strong>BUT Réseaux &amp; Télécommunications, 1re année</strong><br>IUT de Roanne · 2026 – en cours</p>
+      <p><strong>Baccalauréat STI2D</strong><br>Mention Bien · 2025 – 2026</p>
+
+      <h2>Expériences professionnelles</h2>
+      <p><strong>Projet personnel : robot à chenilles contrôlé en wifi</strong><br>Conception et programmation sous Arduino.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
