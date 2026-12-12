@@ -4,7 +4,6 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -44,7 +43,7 @@ class PortailController extends AbstractController
         return $this->render('portail/projects.html.twig');
     }
 
-    // Formulaire d'inscription (rien n'est enregistré : pas de base de données)
+    // Formulaire de téléchargement (rien n'est enregistré : pas de base de données)
     #[Route('/contact', name: 'contact')]
     public function contact(Request $request): Response
     {
@@ -64,14 +63,13 @@ class PortailController extends AbstractController
                     new Email(message: 'Cet email est invalide.'),
                 ],
             ])
-            ->add('message', TextareaType::class, ['label' => 'Message', 'required' => false])
-            ->add('envoyer', SubmitType::class, ['label' => "S'inscrire", 'attr' => ['class' => 'btn btn-primary']])
+            ->add('envoyer', SubmitType::class, ['label' => 'Télécharger maintenant', 'attr' => ['class' => 'btn-solid theme-primary']])
             ->getForm();
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->addFlash('success', 'Merci, votre inscription a bien été prise en compte !');
+            $this->addFlash('success', 'Merci, votre demande a bien été prise en compte !');
             return $this->redirectToRoute('contact');
         }
 

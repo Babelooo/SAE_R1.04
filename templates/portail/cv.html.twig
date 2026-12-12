@@ -2,40 +2,56 @@
 {% block title %}CV{% endblock %}
 
 {% block body %}
-<div class="cv">
+<article class="cv" aria-labelledby="cv-title">
   <header class="cv-top">
-    <img src="/img/photo.jpg" alt="Photo de Julien Gonon" class="cv-photo">
+    <img src="{{ asset('img/image-cv.jpg') }}" alt="Photo du CV" class="cv-photo">
     <div>
-      <h1>Julien GONON</h1>
+      <h1 id="cv-title">Julien GONON</h1>
       <p class="poste">Technicien réseaux et cybersécurité – recherche d'alternance</p>
     </div>
   </header>
 
   <div class="cv-cols">
-    <aside>
-      <h2>Compétences</h2>
-      <ul class="cv-tags">
-        <li>Réseaux IPv4 / IPv6</li>
-        <li>Wireshark</li>
-        <li>Packet Tracer</li>
-        <li>Arduino / C++</li>
-        <li>Symfony / Twig</li>
-      </ul>
-      <h2>Centres d'intérêt</h2>
-      <p>Cybersécurité, robotique, jeux vidéo.</p>
+    <aside aria-label="Compétences et informations complémentaires">
+      <section aria-labelledby="cv-skills-title">
+        <h2 id="cv-skills-title">Compétences</h2>
+        <ul class="cv-tags">
+          <li>Réseaux IPv4 / IPv6</li>
+          <li>Wireshark</li>
+          <li>Packet Tracer</li>
+          <li>Arduino</li>
+        </ul>
+      </section>
+      <section aria-labelledby="cv-languages-title">
+        <h2 id="cv-languages-title">Langues</h2>
+        <ul>
+          <li>Français : Native</li>
+          <li>Anglais : A2 / B1</li>
+        </ul>
+      </section>
+      <section aria-labelledby="cv-interests-title">
+        <h2 id="cv-interests-title">Centres d'intérêt</h2>
+        <p>Cybersécurité, robotique, jeux vidéo.</p>
+      </section>
     </aside>
 
-    <div class="cv-main">
-      <h2>Profil</h2>
-      <p>Étudiant en 1re année de BUT Réseaux &amp; Télécommunications, passionné de cybersécurité et de robotique. Je recherche une alternance.</p>
+    <section class="cv-main" aria-label="Profil et parcours professionnel">
+      <section aria-labelledby="cv-profile-title">
+        <h2 id="cv-profile-title">Profil</h2>
+        <p>Étudiant en 1re année de BUT Réseaux &amp; Télécommunications, passionné de cybersécurité et de robotique. Je recherche une alternance.</p>
+      </section>
 
-      <h2>Formations</h2>
-      <p><strong>BUT Réseaux &amp; Télécommunications, 1re année</strong><br>IUT de Roanne · 2026 – en cours</p>
-      <p><strong>Baccalauréat STI2D</strong><br>Mention Bien · 2025 – 2026</p>
+      <section aria-labelledby="cv-education-title">
+        <h2 id="cv-education-title">Formations</h2>
+        <p><strong>BUT Réseaux &amp; Télécommunications, 1re année</strong><br>IUT de Roanne · 2026 – en cours</p>
+        <p><strong>Baccalauréat STI2D</strong><br>Mention Bien · 2025 – 2026</p>
+      </section>
 
-      <h2>Expériences professionnelles</h2>
-      <p><strong>Projet personnel : robot à chenilles contrôlé en wifi</strong><br>Conception et programmation sous Arduino.</p>
-    </div>
+      <section aria-labelledby="cv-experience-title">
+        <h2 id="cv-experience-title">Expériences professionnelles</h2>
+        <p><strong>Projet personnel : robot à chenilles contrôlé en wifi</strong><br>Conception et programmation sous Arduino.</p>
+      </section>
+    </section>
   </div>
-</div>
+</article>
 {% endblock %}

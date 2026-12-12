@@ -1,19 +1,180 @@
+{# templates/apprentissages_critiques.html.twig
+   Page "Apprentissages critiques" : 3 compétences de 1re année (Connecter, Programmer, Administrer).
+   Pour ajouter un AC : copie un bloc { ... } dans la liste "acs" de la compétence concernée.
+   Les fichiers (PDF et images) vont dans le dossier public/ (ex. public/preuves/, public/images/gibbs/).
+   Les classes viennent de Bootstrap : le thème Bootswatch s'applique automatiquement. #}
+
 {% extends 'base.html.twig' %}
-{% block title %}Portfolio de compétences{% endblock %}
-{% block body %}
-<h1>Portfolio de compétences</h1>
-<p>Chaque compétence s'appuie sur des preuves de mon portfolio de formation et sur une analyse réflexive.</p>
-{% for c in [
-  {n:'Connecter', a:70, p:'SAÉ 1.03, SAÉ 2.02, SAÉ 2.04, TP IPv6 (R102)', r:'J\'ai appris à configurer et analyser un réseau avec Packet Tracer et Wireshark. L\'adressage IPv6 m\'a posé des difficultés ; je progresse en refaisant les TP seul.'},
-  {n:'Programmer', a:50, p:'SAÉ 1.04 (site Symfony), projet 67Xplorator (Arduino)', r:'[À COMPLÉTER : ce que j\'ai appris, mes difficultés, comment je progresse.]'},
-  {n:'Administrer', a:45, p:'[À COMPLÉTER : TP ou SAÉ]', r:'[À COMPLÉTER]'}
+
+{% block title %}Apprentissages critiques{% endblock %}
+
+{# ====== À REMPLIR : tes données ====== #}
+{% set competences = [
+    {
+        id: "connecter",
+        nom: "Connecter",
+        resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
+        acs: [
+            {
+                code: "AC00.00",
+                titre: "Intitulé de l'apprentissage critique",
+                contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
+                preuve: "preuves/connecter_exemple.pdf",
+                gibbs: "images/gibbs/connecter_exemple.png",
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+            }
+        ]
+    },
+    {
+        id: "programmer",
+        nom: "Programmer",
+        resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
+        acs: [
+            {
+                code: "AC01.00",
+                titre: "Intitulé de l'apprentissage critique",
+                contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
+                preuve: "preuves/programmer_exemple.pdf",
+                gibbs: "images/gibbs/programmer_exemple.png",
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+            }
+        ]
+    },
+    {
+        id: "administrer",
+        nom: "Administrer",
+        resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
+        acs: [
+            {
+                code: "AC02.00",
+                titre: "Intitulé de l'apprentissage critique",
+                contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
+                preuve: "preuves/administrer_exemple.pdf",
+                gibbs: "images/gibbs/administrer_exemple.png",
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+            }
+        ]
+    }
 ] %}
-<article class="card mb-4"><div class="card-body">
-  <h2 class="h4">{{ c.n }}</h2>
-  <p>Auto-évaluation : {{ c.a }} %</p>
-  <div class="progress mb-3"><div class="progress-bar" style="width: {{ c.a }}%"></div></div>
-  <p><strong>Preuves :</strong> {{ c.p }}</p>
-  <p><strong>Analyse réflexive :</strong> {{ c.r }}</p>
-</div></article>
-{% endfor %}
+{# ====== FIN DE LA PARTIE À REMPLIR ====== #}
+
+{% block body %}
+<section class="container my-5" aria-labelledby="critical-learning-title">
+
+    <header class="mb-4">
+        <h1 id="critical-learning-title">Apprentissages critiques</h1>
+        <p class="lead">
+            Pour chaque compétence de première année, les apprentissages critiques que j'ai travaillés,
+            avec le contexte, les preuves, mon analyse critique et mon cycle de Gibbs.
+        </p>
+    </header>
+
+    {# --- Onglets : une entrée par compétence --- #}
+    <ul class="nav nav-tabs" id="onglets-competences" role="tablist">
+        {% for comp in competences %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link{{ loop.first ? ' active' : '' }}"
+                        id="onglet-{{ comp.id }}"
+                        data-bs-toggle="tab"
+                        data-bs-target="#contenu-{{ comp.id }}"
+                        type="button" role="tab"
+                        aria-controls="contenu-{{ comp.id }}"
+                        aria-selected="{{ loop.first ? 'true' : 'false' }}">
+                    {{ comp.nom }}
+                    <span class="badge text-bg-secondary ms-1">{{ comp.acs|length }}</span>
+                </button>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="tab-content pt-4">
+        {% for comp in competences %}
+            <section class="tab-pane fade{{ loop.first ? ' show active' : '' }}"
+                     id="contenu-{{ comp.id }}" role="tabpanel"
+                     aria-labelledby="onglet-{{ comp.id }}" tabindex="0">
+
+                <h2 class="h3">{{ comp.nom }}</h2>
+                <p class="text-body-secondary mb-4">{{ comp.resume }}</p>
+
+                {% for ac in comp.acs %}
+                    {% set modal_id = 'gibbs-' ~ comp.id ~ '-' ~ loop.index %}
+
+                    <article class="card mb-4">
+                        <header class="card-header d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge text-bg-primary">{{ ac.code }}</span>
+                            <h3 class="h5 mb-0">{{ ac.titre }}</h3>
+                        </header>
+
+                        <div class="card-body">
+                            <div class="row g-4">
+
+                                {# Colonne texte #}
+                                <div class="col-lg-8">
+                                    <h4 class="h6">Contexte</h4>
+                                    <p>{{ ac.contexte }}</p>
+
+                                    <h4 class="h6">Analyse critique</h4>
+                                    <p>{{ ac.analyse }}</p>
+
+                                    <h4 class="h6">Document de preuve</h4>
+                                    {% if ac.preuve %}
+                                        <a class="btn btn-outline-primary btn-sm"
+                                           href="/{{ ac.preuve }}" target="_blank" rel="noopener">
+                                            Ouvrir la preuve (PDF)
+                                        </a>
+                                    {% else %}
+                                        <p class="text-body-secondary mb-0">Preuve à ajouter.</p>
+                                    {% endif %}
+                                </div>
+
+                                {# Colonne Gibbs #}
+                                <div class="col-lg-4">
+                                    <h4 class="h6">Modèle de Gibbs</h4>
+                                    {% if ac.gibbs %}
+                                        <button type="button" class="btn p-0 border-0"
+                                                data-bs-toggle="modal" data-bs-target="#{{ modal_id }}"
+                                                aria-label="Agrandir le modèle de Gibbs de {{ ac.code }}">
+                                            <img src="/{{ ac.gibbs }}"
+                                                 alt="Modèle de Gibbs : {{ ac.titre }}"
+                                                 class="img-fluid img-thumbnail">
+                                        </button>
+                                        <p class="small text-body-secondary mt-1 mb-0">Cliquer pour agrandir.</p>
+                                    {% else %}
+                                        <p class="text-body-secondary mb-0">Capture à ajouter.</p>
+                                    {% endif %}
+                                </div>
+
+                            </div>
+                        </div>
+                    </article>
+
+                    {# Fenêtre d'agrandissement de la capture #}
+                    {% if ac.gibbs %}
+                        <div class="modal fade" id="{{ modal_id }}" tabindex="-1"
+                             aria-labelledby="{{ modal_id }}-titre" aria-hidden="true">
+                            <div class="modal-dialog modal-xl modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="{{ modal_id }}-titre">
+                                            {{ ac.code }} : modèle de Gibbs
+                                        </h5>
+                                        <button type="button" class="btn-close"
+                                                data-bs-dismiss="modal" aria-label="Fermer"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <img src="/{{ ac.gibbs }}"
+                                             alt="Modèle de Gibbs : {{ ac.titre }}"
+                                             class="img-fluid">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </section>
+        {% endfor %}
+    </div>
+
+</section>
 {% endblock %}

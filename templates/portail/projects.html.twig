@@ -1,12 +1,53 @@
 {% extends 'base.html.twig' %}
 {% block title %}Projets{% endblock %}
+
+{% set projects = [
+  {
+    title: 'Robot à chenilles',
+    image: 'img/robot_projet.jpg',
+    image_alt: 'Prototype du robot à chenilles pendant sa réalisation',
+    image_caption: 'Prototype du robot à chenilles en cours de réalisation.',
+    objective: "Un robot capable d'explorer des environnements dangereux, piloté à distance.",
+    materials: 'Carte Arduino, moteurs, châssis à chenilles. [À COMPLÉTER]',
+    difficulties: '[À COMPLÉTER]',
+    results: '[À COMPLÉTER]'
+  }
+] %}
+
 {% block body %}
-<h1>Projet : robot à chenilles</h1>
-<dl class="row">
-  <dt class="col-sm-3">Objectif</dt><dd class="col-sm-9">Un robot capable d'explorer des environnements dangereux, piloté à distance.</dd>
-  <dt class="col-sm-3">Matériel</dt><dd class="col-sm-9">Carte Arduino, moteurs, châssis à chenilles. [À COMPLÉTER]</dd>
-  <dt class="col-sm-3">Difficultés</dt><dd class="col-sm-9">[À COMPLÉTER]</dd>
-  <dt class="col-sm-3">Résultats</dt><dd class="col-sm-9">[À COMPLÉTER]</dd>
-</dl>
-<a class="btn btn-primary" href="https://github.com/Babelooo/SAE1.04">Voir le dépôt GitHub</a>
+<section class="projects-page" aria-labelledby="projects-title">
+  <header>
+    <h1 id="projects-title">Mes projets</h1>
+  </header>
+
+  <div class="projects-grid">
+    {% for project in projects %}
+      <article class="project-card" aria-labelledby="project-title-{{ loop.index }}">
+        <header>
+          <h2 id="project-title-{{ loop.index }}">{{ project.title }}</h2>
+        </header>
+
+        <figure class="project-figure">
+          <img
+            class="project-photo"
+            src="{{ asset(project.image) }}"
+            alt="{{ project.image_alt }}"
+          >
+          <figcaption>{{ project.image_caption }}</figcaption>
+        </figure>
+
+        <dl class="row gx-7 project-details">
+          <dt class="sm:col-3">Objectif</dt>
+          <dd class="sm:col-9">{{ project.objective }}</dd>
+          <dt class="sm:col-3">Matériel</dt>
+          <dd class="sm:col-9">{{ project.materials }}</dd>
+          <dt class="sm:col-3">Difficultés</dt>
+          <dd class="sm:col-9">{{ project.difficulties }}</dd>
+          <dt class="sm:col-3">Résultats</dt>
+          <dd class="sm:col-9">{{ project.results }}</dd>
+        </dl>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}

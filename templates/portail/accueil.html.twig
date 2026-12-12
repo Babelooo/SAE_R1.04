@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
-{% block lang %}en{% endblock %}
 {% block title %}Accueil{% endblock %}
 {% block body %}
-<section class="hero">
-  <h1>GONON Julien</h1>
-  <p>Groupe TP: A2 · Etudiant en Premiere année de BUT RT </p>
-  <p>Passionné par les technologies réseau, la cybersécurité et les télécommunications, je souhaite partager avec vous mes réalisations et mes compétences acquises au cours de cette première année de BUT.</p>
-
-Ce portfolio a pour objectif de présenter mon parcours, mes projets et les compétences que j'ai développées durant mes études.
+<section class="hero" aria-labelledby="home-title">
+  <h1 id="home-title">GONON Julien</h1>
+  <p>Groupe TP : A2</p>
+  <p>Étudiant en première année de BUT Réseaux et Télécommunications, je me forme aux métiers des réseaux, de la cybersécurité et du développement.</p>
+  <p>Au fil des SAÉ, des TP et des projets personnels, j'ai appris à configurer et à administrer des réseaux, à programmer des outils simples et à travailler en équipe sur des projets concrets.</p>
+  <p>Curieux et rigoureux, j'aime comprendre comment les systèmes fonctionnent et chercher des solutions quand quelque chose ne marche pas.</p>
+  <p>Ce portfolio rassemble mes compétences, mes réalisations et mes réflexions sur les apprentissages critiques.</p>
 </section>
-<section class="container-more mt-5">
-  <div class="card">
+<section class="container-more mt-12" aria-labelledby="home-more-title">
+  <article class="card">
     <div class="card-body">
-      <h2 class="card-title">Pour en savoir plus</h2>
+      <h2 class="card-title" id="home-more-title">Pour en savoir plus</h2>
       <p>En dehors du réseau, découvre mes passion,mes loisirs,envies, etc...</p>
-      <a href="{{ path('loisirs') }}" class="btn btn-primary">en apprendre plus sur moi</a>
+      <a href="{{ path('loisirs') }}" class="btn-solid theme-primary">en apprendre plus sur moi</a>
     </div>
-  </div>
+  </article>
 </section>
 {% endblock %}
