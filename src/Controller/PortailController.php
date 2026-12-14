@@ -7,6 +7,8 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -23,6 +25,35 @@ class PortailController extends AbstractController
     public function cv(): Response
     {
         return $this->render('portail/cv.html.twig');
+    }
+
+    #[Route('/cv/telecharger', name: 'telecharger_cv')]
+    public function telechargerCv(Request $request): Response
+    {
+        $session = $request->getSession();
+
+        if (!$session->get('cv_download_authorized', false)) {
+            $this->addFlash('warning', 'Veuillez renseigner le formulaire avant de télécharger le CV.');
+            return $this->redirectToRoute('contact');
+        }
+
+        $session->remove('cv_download_authorized');
+
+        $cheminPdf = $this->getParameter('kernel.project_dir') . '/public/CV_julien.pdf';
+
+        if (!is_file($cheminPdf)) {
+            throw $this->createNotFoundException(
+                'Le fichier PDF du CV est introuvable. Placez-le dans public/CV_julien.pdf.'
+            );
+        }
+
+        $response = new BinaryFileResponse($cheminPdf);
+        $response->setContentDisposition(
+            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+            'CV-Julien-GONON.pdf'
+        );
+
+        return $response;
     }
 
     #[Route('/loisirs', name: 'loisirs')]
@@ -43,7 +74,7 @@ class PortailController extends AbstractController
         return $this->render('portail/projects.html.twig');
     }
 
-    // Formulaire de téléchargement (rien n'est enregistré : pas de base de données)
+    // Page de téléchargement du CV
     #[Route('/contact', name: 'contact')]
     public function contact(Request $request): Response
     {
@@ -63,14 +94,17 @@ class PortailController extends AbstractController
                     new Email(message: 'Cet email est invalide.'),
                 ],
             ])
-            ->add('envoyer', SubmitType::class, ['label' => 'Télécharger maintenant', 'attr' => ['class' => 'btn-solid theme-primary']])
+            ->add('envoyer', SubmitType::class, [
+                'label' => 'Télécharger mon CV',
+                'attr' => ['class' => 'btn-solid theme-primary'],
+            ])
             ->getForm();
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->addFlash('success', 'Merci, votre demande a bien été prise en compte !');
-            return $this->redirectToRoute('contact');
+            $request->getSession()->set('cv_download_authorized', true);
+            return $this->redirectToRoute('telecharger_cv');
         }
 
         return $this->render('portail/contact.html.twig', ['form' => $form]);

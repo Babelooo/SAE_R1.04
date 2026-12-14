@@ -6,11 +6,11 @@
     title: 'Robot à chenilles',
     image: 'img/robot_projet.jpg',
     image_alt: 'Prototype du robot à chenilles pendant sa réalisation',
-    image_caption: 'Prototype du robot à chenilles en cours de réalisation.',
-    objective: "Un robot capable d'explorer des environnements dangereux, piloté à distance.",
-    materials: 'Carte Arduino, moteurs, châssis à chenilles. [À COMPLÉTER]',
-    difficulties: '[À COMPLÉTER]',
-    results: '[À COMPLÉTER]'
+    image_caption: 'Prototype d\'un robot à chenilles.',
+    objective: "Un robot capable d'explorer des environnements dangereux destinés à soutenir les pompiers, piloté à distance.",
+    materials: 'Carte Arduino, servo-moteurs, joy-sticks, châssis à chenilles, carte wifi, capteurs de distance, capteurs de température, à gaz.',
+    difficulties: 'Problèmes de communication entre la carte Arduino et le module wifi, donc utilisation joystick uniquement filaire.',
+    results: 'Le robot est capable de se déplacer et d\'explorer des environnements dangereux, mais la communication sans fil à été un échec.'
   }
 ] %}
 
@@ -36,15 +36,23 @@
           <figcaption>{{ project.image_caption }}</figcaption>
         </figure>
 
-        <dl class="row gx-7 project-details">
-          <dt class="sm:col-3">Objectif</dt>
-          <dd class="sm:col-9">{{ project.objective }}</dd>
-          <dt class="sm:col-3">Matériel</dt>
-          <dd class="sm:col-9">{{ project.materials }}</dd>
-          <dt class="sm:col-3">Difficultés</dt>
-          <dd class="sm:col-9">{{ project.difficulties }}</dd>
-          <dt class="sm:col-3">Résultats</dt>
-          <dd class="sm:col-9">{{ project.results }}</dd>
+        <dl class="project-details">
+          <div class="project-detail project-detail-objective">
+            <dt>Objectif</dt>
+            <dd>{{ project.objective }}</dd>
+          </div>
+          <div class="project-detail project-detail-materials">
+            <dt>Matériel</dt>
+            <dd>{{ project.materials }}</dd>
+          </div>
+          <div class="project-detail project-detail-difficulties">
+            <dt>Difficultés</dt>
+            <dd>{{ project.difficulties }}</dd>
+          </div>
+          <div class="project-detail project-detail-results">
+            <dt>Résultats</dt>
+            <dd>{{ project.results }}</dd>
+          </div>
         </dl>
       </article>
     {% endfor %}

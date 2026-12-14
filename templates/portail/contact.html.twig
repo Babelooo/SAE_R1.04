@@ -6,8 +6,8 @@
 <section aria-labelledby="contact-title">
 <h1 class="mb-7" id="contact-title">Télécharger mon CV</h1>
 
-{% for message in app.flashes('success') %}
-  <p class="alert theme-success" role="status">{{ message }}</p>
+{% for message in app.flashes('warning') %}
+  <p class="alert theme-warning" role="status">{{ message }}</p>
 {% endfor %}
 
 <section class="form-panel" aria-label="Formulaire de téléchargement du CV">
