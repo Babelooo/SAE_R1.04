@@ -1,7 +1,8 @@
 {# templates/apprentissages_critiques.html.twig
    Page "Apprentissages critiques" : 3 compétences de 1re année (Connecter, Programmer, Administrer).
    Pour ajouter un AC : copie un bloc { ... } dans la liste "acs" de la compétence concernée.
-   Les fichiers (PDF et images) vont dans le dossier public/ (ex. public/preuves/, public/images/gibbs/).
+   Pour chaque AC, complète la propriété "reflexion" avec un texte libre selon le modèle de Gibbs.
+   Les fichiers de preuve (PDF et images) vont dans le dossier public/ (ex. public/preuves/).
    Les classes viennent de Bootstrap : le thème Bootswatch s'applique automatiquement. #}
 
 {% extends 'base.html.twig' %}
@@ -20,8 +21,8 @@
                 titre: "Intitulé de l'apprentissage critique",
                 contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
                 preuve: "preuves/connecter_exemple.pdf",
-                gibbs: "images/gibbs/connecter_exemple.png",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
+                reflexion: ""
             }
         ]
     },
@@ -35,8 +36,8 @@
                 titre: "Intitulé de l'apprentissage critique",
                 contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
                 preuve: "preuves/programmer_exemple.pdf",
-                gibbs: "images/gibbs/programmer_exemple.png",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
+                reflexion: ""
             }
         ]
     },
@@ -50,8 +51,8 @@
                 titre: "Traduire un algorithme, dans un langage et pour un environnement donné",
                 contexte: "Au cours des TP, TD de la ressource R107.",
                 preuve: "public/administrer_exemple.pdf",
-                gibbs: "images/gibbs/administrer_exemple.png",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris."
+                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
+                reflexion: ""
             }
         ]
     }
@@ -97,7 +98,7 @@
                 <p class="text-body-secondary mb-4">{{ comp.resume }}</p>
 
                 {% for ac in comp.acs %}
-                    {% set modal_id = 'gibbs-' ~ comp.id ~ '-' ~ loop.index %}
+                    {% set reflection_id = 'reflection-' ~ comp.id ~ '-' ~ loop.index %}
 
                     <article class="card mb-4">
                         <header class="card-header d-flex flex-wrap align-items-center gap-2">
@@ -106,10 +107,8 @@
                         </header>
 
                         <div class="card-body">
-                            <div class="row g-4">
-
-                                {# Colonne texte #}
-                                <div class="col-lg-8">
+                            <div class="row">
+                                <div class="col-12">
                                     <h4 class="h6">Contexte</h4>
                                     <p>{{ ac.contexte }}</p>
 
@@ -126,50 +125,20 @@
                                         <p class="text-body-secondary mb-0">Preuve à ajouter.</p>
                                     {% endif %}
                                 </div>
+                            </div>
 
-                                {# Colonne Gibbs #}
-                                <div class="col-lg-4">
-                                    <h4 class="h6">Modèle de Gibbs</h4>
-                                    {% if ac.gibbs %}
-                                        <button type="button" class="btn p-0 border-0"
-                                                data-bs-toggle="modal" data-bs-target="#{{ modal_id }}"
-                                                aria-label="Agrandir le modèle de Gibbs de {{ ac.code }}">
-                                            <img src="/{{ ac.gibbs }}"
-                                                 alt="Modèle de Gibbs : {{ ac.titre }}"
-                                                 class="img-fluid img-thumbnail">
-                                        </button>
-                                        <p class="small text-body-secondary mt-1 mb-0">Cliquer pour agrandir.</p>
+                            <section class="mt-4" aria-labelledby="{{ reflection_id }}-title">
+                                <h4 class="h5 mb-3" id="{{ reflection_id }}-title">Réflexion selon le modèle de Gibbs</h4>
+                                <div class="gibbs-reflection-block">
+                                    {% if ac.reflexion %}
+                                        <p class="gibbs-reflection-text mb-0">{{ ac.reflexion }}</p>
                                     {% else %}
-                                        <p class="text-body-secondary mb-0">Capture à ajouter.</p>
+                                        <p class="text-body-secondary mb-0">Texte à compléter.</p>
                                     {% endif %}
                                 </div>
-
-                            </div>
+                            </section>
                         </div>
                     </article>
-
-                    {# Fenêtre d'agrandissement de la capture #}
-                    {% if ac.gibbs %}
-                        <div class="modal fade" id="{{ modal_id }}" tabindex="-1"
-                             aria-labelledby="{{ modal_id }}-titre" aria-hidden="true">
-                            <div class="modal-dialog modal-xl modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="{{ modal_id }}-titre">
-                                            {{ ac.code }} : modèle de Gibbs
-                                        </h5>
-                                        <button type="button" class="btn-close"
-                                                data-bs-dismiss="modal" aria-label="Fermer"></button>
-                                    </div>
-                                    <div class="modal-body text-center">
-                                        <img src="/{{ ac.gibbs }}"
-                                             alt="Modèle de Gibbs : {{ ac.titre }}"
-                                             class="img-fluid">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
                 {% endfor %}
 
             </section>

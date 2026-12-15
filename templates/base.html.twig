@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}E-portfolio{% endblock %}</title>
   <link rel="stylesheet" href="https://bootswatch.com/6/flatly/bootstrap.min.css">
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 </head>
 <body>
 <header>
 <div class="navbar lg:navbar-expand site-nav">
   <div class="container">
-    <a class="navbar-brand" href="{{ path('accueil') }}">Mon Portfolio</a>
+    <a class="navbar-brand" href="/">Mon Portfolio</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activer le mode nuit" aria-pressed="false" title="Activer le mode nuit">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.5A7.5 7.5 0 0 1 13.5 3.1C13 3 12.5 3 12 3Z"/>
@@ -27,12 +27,12 @@
       </header>
       <nav class="drawer-body" aria-label="Navigation principale">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="{{ path('accueil') }}">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ path('cv') }}">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ path('portfolio') }}">Portfolio</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ path('projects') }}">Projets</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ path('loisirs') }}">Loisirs</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ path('contact') }}">Télécharger CV</a></li>
+          <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="/cv">CV</a></li>
+          <li class="nav-item"><a class="nav-link" href="/portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/projets">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="/loisirs">Loisirs</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Télécharger CV</a></li>
         </ul>
       </nav>
     </dialog>

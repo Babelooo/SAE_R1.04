@@ -1,20 +1,65 @@
 {% extends 'base.html.twig' %}
 {% block title %}Accueil{% endblock %}
 {% block body %}
-<section class="hero" aria-labelledby="home-title">
-  <h1 id="home-title">GONON Julien</h1>
-  <p>Groupe TP : A2</p>
-  <p>Étudiant en première année de BUT Réseaux et Télécommunications, je me forme aux métiers des réseaux, de la cybersécurité et du développement.</p>
-  <p>Au fil des SAÉ, des TP et des projets personnels, j'ai appris à configurer et à administrer des réseaux, à programmer des outils simples et à travailler en équipe sur des projets concrets.</p>
-  <p>Curieux et rigoureux, j'aime comprendre comment les systèmes fonctionnent et chercher des solutions quand quelque chose ne marche pas.</p>
-  <p>Ce portfolio rassemble mes compétences, mes réalisations et mes réflexions sur les apprentissages critiques.</p>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-text">
+    <p class="home-kicker">Étudiant en BUT R&amp;T · Groupe TP A2</p>
+    <h1 id="home-title">Bonjour, je suis <span class="home-name">Julien GONON</span></h1>
+    <p class="home-lead">
+      Je me forme aux réseaux, à la cybersécurité et au développement,
+      et j'aime construire des choses qui fonctionnent, du réseau au robot.
+    </p>
+    <p class="home-intro">
+      Au fil des SAÉ, des TP et de mes projets personnels, j'apprends à configurer
+      des réseaux, à programmer des outils et à travailler en équipe.
+      Curieux et rigoureux, j'aime comprendre comment les systèmes fonctionnent
+      et chercher des solutions quand quelque chose ne marche pas.
+    </p>
+
+    <ul class="home-tags" aria-label="Mes domaines">
+      <li>Réseaux</li>
+      <li>Cybersécurité</li>
+      <li>Programmation</li>
+      <li>Robotique</li>
+    </ul>
+
+    <div class="home-actions">
+      <a href="/projets" class="btn-solid theme-primary">Voir mes projets</a>
+      <a href="/cv" class="btn-outline theme-primary">Consulter mon CV</a>
+    </div>
+  </div>
+
+  <figure class="home-hero-photo">
+    <img src="/img/photo_accueil.jpg"
+         alt="Portrait de Julien Gonon"
+         width="320" height="320">
+  </figure>
 </section>
-<section class="container-more mt-12" aria-labelledby="home-more-title">
+
+<section class="home-highlights" aria-label="Ce que vous trouverez dans ce portfolio">
+  <article class="home-highlight">
+    <h2>Portfolio</h2>
+    <p>Mes apprentissages critiques, avec preuves et analyses réflexives.</p>
+    <a href="/portfolio">Voir mes compétences</a>
+  </article>
+  <article class="home-highlight">
+    <h2>Projets</h2>
+    <p>Mes réalisations, dont mon robot à chenilles piloté en wifi.</p>
+    <a href="/projets">Découvrir mes projets</a>
+  </article>
+  <article class="home-highlight">
+    <h2>CV</h2>
+    <p>Mon parcours, ma formation et mes compétences, à télécharger.</p>
+    <a href="/contact">Télécharger mon CV</a>
+  </article>
+</section>
+
+<section class="container-more home-more" aria-labelledby="home-more-title">
   <article class="card">
     <div class="card-body">
       <h2 class="card-title" id="home-more-title">Pour en savoir plus</h2>
-      <p>En dehors du réseau, découvre mes passion,mes loisirs,envies, etc...</p>
-      <a href="{{ path('loisirs') }}" class="btn-solid theme-primary">En apprendre plus sur moi</a>
+      <p>En dehors du réseau, découvrez mes passions, mes loisirs et mes envies.</p>
+      <a href="/loisirs" class="btn-solid theme-primary">En apprendre plus sur moi</a>
     </div>
   </article>
 </section>
