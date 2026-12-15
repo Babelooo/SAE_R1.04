@@ -73,7 +73,6 @@ Après une modification, recharger la page avec `Ctrl + F5`.
 ## Crédits et licence
 
 - Images : [Pixabay](https://pixabay.com/fr/) (libres de droits) et photos personnelles.
-- Contenu du site : © Julien GONON, sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr) (partage autorisé avec mention de l'auteur, sans modification et sans usage commercial).
 
 ## Auteur
 
