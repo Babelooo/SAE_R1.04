@@ -27,35 +27,6 @@ class PortailController extends AbstractController
         return $this->render('portail/cv.html.twig');
     }
 
-    #[Route('/cv/telecharger', name: 'telecharger_cv')]
-    public function telechargerCv(Request $request): Response
-    {
-        $session = $request->getSession();
-
-        if (!$session->get('cv_download_authorized', false)) {
-            $this->addFlash('warning', 'Veuillez renseigner le formulaire avant de télécharger le CV.');
-            return $this->redirectToRoute('contact');
-        }
-
-        $session->remove('cv_download_authorized');
-
-        $cheminPdf = $this->getParameter('kernel.project_dir') . '/public/CV_julien.pdf';
-
-        if (!is_file($cheminPdf)) {
-            throw $this->createNotFoundException(
-                'Le fichier PDF du CV est introuvable. Placez-le dans public/CV_julien.pdf.'
-            );
-        }
-
-        $response = new BinaryFileResponse($cheminPdf);
-        $response->setContentDisposition(
-            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-            'CV-Julien-GONON.pdf'
-        );
-
-        return $response;
-    }
-
     #[Route('/loisirs', name: 'loisirs')]
     public function loisirs(): Response
     {
@@ -103,8 +74,21 @@ class PortailController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $request->getSession()->set('cv_download_authorized', true);
-            return $this->redirectToRoute('telecharger_cv');
+            $cheminPdf = $this->getParameter('kernel.project_dir') . '/public/CV_julien.pdf';
+
+            if (!is_file($cheminPdf)) {
+                throw $this->createNotFoundException(
+                    'Le fichier PDF du CV est introuvable. Placez-le dans public/CV_julien.pdf.'
+                );
+            }
+
+            $response = new BinaryFileResponse($cheminPdf);
+            $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                'CV-Julien-GONON.pdf'
+            );
+
+            return $response;
         }
 
         return $this->render('portail/contact.html.twig', ['form' => $form]);

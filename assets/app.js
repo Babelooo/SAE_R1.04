@@ -7,4 +7,15 @@ import './stimulus_bootstrap.js';
  */
 import './styles/app.css';
 
+const themeToggle = document.querySelector('#theme-toggle');
+
+if (themeToggle instanceof HTMLInputElement) {
+    const themeStorageKey = 'portfolio-theme';
+    themeToggle.checked = window.localStorage.getItem(themeStorageKey) === 'dark';
+
+    themeToggle.addEventListener('change', () => {
+        window.localStorage.setItem(themeStorageKey, themeToggle.checked ? 'dark' : 'light');
+    });
+}
+
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
