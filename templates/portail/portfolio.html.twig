@@ -1,28 +1,36 @@
-{# templates/apprentissages_critiques.html.twig
-   Page "Apprentissages critiques" : 3 compétences de 1re année (Connecter, Programmer, Administrer).
-   Pour ajouter un AC : copie un bloc { ... } dans la liste "acs" de la compétence concernée.
-   Pour chaque AC, complète la propriété "reflexion" avec un texte libre selon le modèle de Gibbs.
-   Les fichiers de preuve (PDF et images) vont dans le dossier public/ (ex. public/preuves/).
-   Les classes viennent de Bootstrap : le thème Bootswatch s'applique automatiquement. #}
+{# templates/apprentissages_critiques.html.twig#}
 
 {% extends 'base.html.twig' %}
 
 {% block title %}Apprentissages critiques{% endblock %}
 
-{# ====== À REMPLIR : tes données ====== #}
+
 {% set competences = [
+    {
+        id: "administrer",
+        nom: "Administrer",
+        resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
+        acs: [
+            {
+                code: "AC11.01",
+                titre: " Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements de réseaux et télécommunications",
+                contexte: "cours magistral et TD en prévention des TP électronique.",
+                preuve: "img/R104_pre.png",
+                reflexion: "Dans la ressource R104, j'ai appris les bases de la prévention du risque électrique et réalisé des calculs de tensions et de courants. Mes connaissances de STI2D m'ont aidé, mais j'ai rencontré des difficultés avec les équations de mailles complexes. J'ai donc amélioré mes connaissances sur les lois de l'électricité et compris l'importance de la sécurité avant toute intervention. Pour progresser, je vais refaire régulièrement des exercices sur les différentes lois."
+            }
+        ]
+    },
     {
         id: "connecter",
         nom: "Connecter",
         resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
         acs: [
             {
-                code: "AC00.00",
-                titre: "Intitulé de l'apprentissage critique",
-                contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
-                preuve: "preuves/connecter_exemple.pdf",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
-                reflexion: ""
+                code: "AC12.01",
+                titre: "Mesurer et analyser les signaux",
+                contexte: "En situation de TP",
+                preuve: "img/R104.png",
+                reflexion: "En R104, j’ai appris à mesurer et visualiser des signaux avec un oscilloscope. J’ai réussi les mesures, mais j’ai eu des difficultés à réaliser les câblages sur platine. Pour progresser, je vais revoir les bases du câblage et refaire des montages en autonomie."
             }
         ]
     },
@@ -32,32 +40,15 @@
         resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
         acs: [
             {
-                code: "AC01.00",
-                titre: "Intitulé de l'apprentissage critique",
-                contexte: "SAÉ / ressource concernée, cadre (TP, projet), outils utilisés, mon rôle.",
-                preuve: "preuves/programmer_exemple.pdf",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
-                reflexion: ""
-            }
-        ]
-    },
-    {
-        id: "administrer",
-        nom: "Administrer",
-        resume: "Phrase de synthèse : ce que je sais faire grâce à cette compétence.",
-        acs: [
-            {
                 code: "AC13.02",
                 titre: "Traduire un algorithme, dans un langage et pour un environnement donné",
                 contexte: "Au cours des TP, TD de la ressource R107.",
-                preuve: "public/administrer_exemple.pdf",
-                analyse: "Ce que j'ai réalisé, ce qui a fonctionné, ce qui a posé problème, ce que je ferais autrement, ce que j'ai appris.",
-                reflexion: ""
+                preuve: "img/R107.png",
+                reflexion: "Dans la ressource R107, j'ai appris à traduire des algorithmes dans différents langages de programmation. J'ai pu mettre en pratique ces connaissances lors de plusieurs exercices pratiques. Cependant, j'ai rencontré des difficultés avec la gestion des données et la structuration des programmes."
             }
         ]
     }
 ] %}
-{# ====== FIN DE LA PARTIE À REMPLIR ====== #}
 
 {% block body %}
 <section class="container my-5 critical-learning-page" aria-labelledby="critical-learning-title">
@@ -66,7 +57,7 @@
         <h1 id="critical-learning-title">Apprentissages critiques</h1>
         <p class="lead">
             Pour chaque compétence de première année, les apprentissages critiques que j'ai travaillés,
-            avec le contexte, les preuves, mon analyse critique et mon cycle de Gibbs.
+            avec le contexte, les images de preuve et ma réflexion selon le modèle de Gibbs.
         </p>
     </header>
 
@@ -112,18 +103,6 @@
                                     <h4 class="h6">Contexte</h4>
                                     <p>{{ ac.contexte }}</p>
 
-                                    <h4 class="h6">Analyse critique</h4>
-                                    <p>{{ ac.analyse }}</p>
-
-                                    <h4 class="h6">Document de preuve</h4>
-                                    {% if ac.preuve %}
-                                        <a class="btn btn-outline-primary btn-sm"
-                                           href="/{{ ac.preuve }}" target="_blank" rel="noopener">
-                                            Ouvrir la preuve (PDF)
-                                        </a>
-                                    {% else %}
-                                        <p class="text-body-secondary mb-0">Preuve à ajouter.</p>
-                                    {% endif %}
                                 </div>
                             </div>
 
@@ -136,6 +115,22 @@
                                         <p class="text-body-secondary mb-0">Texte à compléter.</p>
                                     {% endif %}
                                 </div>
+                            </section>
+
+                            <section class="mt-4" aria-label="Image de preuve pour {{ ac.code }}">
+                                <h4 class="h6">Image de preuve</h4>
+                                {% if ac.preuve %}
+                                    <img src="/{{ ac.preuve }}"
+                                         class="img-fluid rounded"
+                                         style="max-width: 18rem; max-height: 12rem; object-fit: contain;"
+                                         alt="Image de preuve pour {{ ac.code }}">
+                                {% else %}
+                                    <div class="border rounded p-3 text-center text-body-secondary"
+                                         style="max-width: 18rem;">
+                                        <p class="mb-1">Emplacement réservé à une image</p>
+                                        <small>Ajoutez l’image dans public/preuves/ et renseignez son chemin dans la propriété « preuve ».</small>
+                                    </div>
+                                {% endif %}
                             </section>
                         </div>
                     </article>
